@@ -31,11 +31,14 @@ The project uses [Gradle][gradle] for dependency management. The Gradle wrapper 
 The compiled JAR will be in `build/libs/nsL.jar`.
 
 **Common Gradle commands:**
+
 - `./gradlew build` - Build project and run tests
 - `./gradlew test` - Run tests only
 - `./gradlew jar` - Build JAR only
 - `./gradlew clean` - Clean build artifacts
 - `./gradlew run --args="script.nsl"` - Run the assembler
+- `./gradlew spotlessCheck` - Check code formatting
+- `./gradlew spotlessApply` - Apply code formatting
  
 ## License
 
