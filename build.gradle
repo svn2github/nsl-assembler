@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'com.diffplug.spotless' version '6.25.0'
 }
 
 group = 'nsl'
@@ -54,5 +55,20 @@ test {
         events "passed", "skipped", "failed"
         exceptionFormat "full"
         showStandardStreams = true
+    }
+}
+
+// Configure code formatting with Spotless
+spotless {
+    java {
+        target 'src/**/*.java', 'test/**/*.java'
+
+        // Use Google Java Format
+        googleJavaFormat()
+
+        // Additional formatting
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
     }
 }
