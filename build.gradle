@@ -68,6 +68,7 @@ spotless {
 
         // Additional formatting
         removeUnusedImports()
+        indentWithTabs(2)
         trimTrailingWhitespace()
         endWithNewline()
     }
