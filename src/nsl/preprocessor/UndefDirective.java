@@ -14,20 +14,20 @@ import nsl.statement.Statement;
  * @author Stuart
  */
 public class UndefDirective extends Statement {
-  /** Class constructor. */
-  public UndefDirective() {
-    int line = ScriptParser.tokenizer.lineno();
-    String name = ScriptParser.tokenizer.matchAWord("a constant name");
+	/** Class constructor. */
+	public UndefDirective() {
+		int line = ScriptParser.tokenizer.lineno();
+		String name = ScriptParser.tokenizer.matchAWord("a constant name");
 
-    if (!DefineList.getCurrent().remove(name))
-      throw new NslException("Constant \"" + name + "\" is not defined", line);
-  }
+		if (!DefineList.getCurrent().remove(name))
+			throw new NslException("Constant \"" + name + "\" is not defined", line);
+	}
 
-  /**
-   * Assembles nothing.
-   *
-   * @throws IOException
-   */
-  @Override
-  public void assemble() throws IOException {}
+	/**
+	 * Assembles nothing.
+	 *
+	 * @throws IOException
+	 */
+	@Override
+	public void assemble() throws IOException {}
 }

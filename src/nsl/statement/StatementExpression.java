@@ -13,33 +13,33 @@ import nsl.expression.*;
  * @author Stuart
  */
 public class StatementExpression extends Statement {
-  private final AssembleExpression expression;
+	private final AssembleExpression expression;
 
-  /**
-   * Class constructor specifying the inner expression.
-   *
-   * @param expression the inner expression
-   */
-  public StatementExpression(AssembleExpression expression) {
-    this.expression = expression;
-  }
+	/**
+	 * Class constructor specifying the inner expression.
+	 *
+	 * @param expression the inner expression
+	 */
+	public StatementExpression(AssembleExpression expression) {
+		this.expression = expression;
+	}
 
-  /**
-   * Gets the expression.
-   *
-   * @return the expression
-   */
-  public Expression getExpression() {
-    return this.expression;
-  }
+	/**
+	 * Gets the expression.
+	 *
+	 * @return the expression
+	 */
+	public Expression getExpression() {
+		return this.expression;
+	}
 
-  /**
-   * Assembles the inner expression.
-   *
-   * @throws IOException
-   */
-  @Override
-  public void assemble() throws IOException {
-    this.expression.assemble();
-  }
+	/**
+	 * Assembles the inner expression.
+	 *
+	 * @throws IOException
+	 */
+	@Override
+	public void assemble() throws IOException {
+		this.expression.assemble();
+	}
 }

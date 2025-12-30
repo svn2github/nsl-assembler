@@ -10,5 +10,5 @@ package nsl;
  * @author Stuart
  */
 public class Utility {
-  private Utility() {}
+	private Utility() {}
 }

@@ -17,31 +17,31 @@ import nsl.statement.StatementList;
  * @author Stuart
  */
 public class IncludeDirective extends Statement {
-  private final StatementList statementList;
+	private final StatementList statementList;
 
-  /** Class constructor. */
-  public IncludeDirective() {
-    if (!ScriptParser.tokenizer.tokenIsString())
-      throw new NslExpectedException("a file path to include");
+	/** Class constructor. */
+	public IncludeDirective() {
+		if (!ScriptParser.tokenizer.tokenIsString())
+			throw new NslExpectedException("a file path to include");
 
-    String path = ScriptParser.tokenizer.sval;
-    Reader reader;
-    try {
-      reader = new FileReader(path);
-    } catch (IOException ex) {
-      throw new NslException(ex.getMessage(), true);
-    }
+		String path = ScriptParser.tokenizer.sval;
+		Reader reader;
+		try {
+			reader = new FileReader(path);
+		} catch (IOException ex) {
+			throw new NslException(ex.getMessage(), true);
+		}
 
-    ScriptParser.pushTokenizer(new Tokenizer(reader, "included script \"" + path + "\""));
-    ScriptParser.tokenizer.setAutoPop(false);
-    this.statementList = StatementList.match();
-    ScriptParser.popTokenizer();
+		ScriptParser.pushTokenizer(new Tokenizer(reader, "included script \"" + path + "\""));
+		ScriptParser.tokenizer.setAutoPop(false);
+		this.statementList = StatementList.match();
+		ScriptParser.popTokenizer();
 
-    ScriptParser.tokenizer.tokenNext();
-  }
+		ScriptParser.tokenizer.tokenNext();
+	}
 
-  @Override
-  public void assemble() throws IOException {
-    this.statementList.assemble();
-  }
+	@Override
+	public void assemble() throws IOException {
+		this.statementList.assemble();
+	}
 }

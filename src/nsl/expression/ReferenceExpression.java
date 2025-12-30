@@ -12,11 +12,11 @@ import nsl.ScriptParser;
  * @author Stuart
  */
 public class ReferenceExpression extends Expression {
-  /** Class constructor. */
-  public ReferenceExpression() {
-    ScriptParser.tokenizer.matchOrDie('(');
-    this.type = ExpressionType.String;
-    this.stringValue = ScriptParser.tokenizer.matchAWord("a name of reference");
-    ScriptParser.tokenizer.matchOrDie(')');
-  }
+	/** Class constructor. */
+	public ReferenceExpression() {
+		ScriptParser.tokenizer.matchOrDie('(');
+		this.type = ExpressionType.String;
+		this.stringValue = ScriptParser.tokenizer.matchAWord("a name of reference");
+		ScriptParser.tokenizer.matchOrDie(')');
+	}
 }
