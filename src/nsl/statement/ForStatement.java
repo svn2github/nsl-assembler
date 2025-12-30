@@ -11,61 +11,50 @@ import nsl.*;
 import nsl.expression.*;
 
 /**
- *
  * @author Stuart
  */
-public class ForStatement extends Statement
-{
+public class ForStatement extends Statement {
   private final ArrayList<Expression> assignmentExpressions;
   private final Expression booleanExpression;
   private final ArrayList<Expression> loopExpressions;
   private final BlockStatement blockStatement;
 
-  /**
-   * Class constructor.
-   */
-  public ForStatement()
-  {
+  /** Class constructor. */
+  public ForStatement() {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), "for");
 
     ScriptParser.tokenizer.matchOrDie('(');
 
     this.assignmentExpressions = new ArrayList<Expression>();
-    if (!ScriptParser.tokenizer.match(';'))
-    {
-      do
-      {
+    if (!ScriptParser.tokenizer.match(';')) {
+      do {
         Expression left = Expression.matchComplex();
         if (!(left instanceof AssignmentExpression))
-          throw new NslException("A \"for\" statement requires an assignment expression for initialization", true);
+          throw new NslException(
+              "A \"for\" statement requires an assignment expression for initialization", true);
         this.assignmentExpressions.add(left);
-      }
-      while (ScriptParser.tokenizer.match(','));
+      } while (ScriptParser.tokenizer.match(','));
       ScriptParser.tokenizer.matchOrDie(';');
     }
 
-    if (!ScriptParser.tokenizer.match(';'))
-    {
+    if (!ScriptParser.tokenizer.match(';')) {
       this.booleanExpression = Expression.matchComplex();
       if (!this.booleanExpression.getType().equals(ExpressionType.Boolean))
-        throw new NslException("A \"for\" statement requires a Boolean expression for its condition", true);
+        throw new NslException(
+            "A \"for\" statement requires a Boolean expression for its condition", true);
       ScriptParser.tokenizer.matchOrDie(';');
-    }
-    else
-      this.booleanExpression = null;
+    } else this.booleanExpression = null;
 
     this.loopExpressions = new ArrayList<Expression>();
-    if (!ScriptParser.tokenizer.match(')'))
-    {
-      do
-      {
+    if (!ScriptParser.tokenizer.match(')')) {
+      do {
         Expression left = Expression.matchComplex();
         if (!(left instanceof AssignmentExpression))
-          throw new NslException("A \"for\" statement requires an assignment expression for each iteration", true);
+          throw new NslException(
+              "A \"for\" statement requires an assignment expression for each iteration", true);
         this.loopExpressions.add(left);
-      }
-      while (ScriptParser.tokenizer.match(','));
+      } while (ScriptParser.tokenizer.match(','));
       ScriptParser.tokenizer.matchOrDie(')');
     }
 
@@ -81,20 +70,21 @@ public class ForStatement extends Statement
 
   /**
    * Assembles the source code.
+   *
    * @throws IOException
    * @throws NslException
    */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     // Do not assemble anything if the for loop will never loop!
-    if (this.booleanExpression != null && this.booleanExpression.isLiteral() && this.booleanExpression.getBooleanValue() == false)
-    {
+    if (this.booleanExpression != null
+        && this.booleanExpression.isLiteral()
+        && this.booleanExpression.getBooleanValue() == false) {
       // May still need assembling even though it is a literal.
       AssembleExpression.assembleIfRequired(this.booleanExpression);
       return;
     }
-    
+
     Label gotoLoop = LabelList.getCurrent().getNext();
     Label gotoContinue = LabelList.getCurrent().getNext();
     Label gotoEnd = LabelList.getCurrent().getNext();
@@ -103,20 +93,19 @@ public class ForStatement extends Statement
     gotoContinue.setNotUsed(true);
 
     for (Expression assignmentExpression : assignmentExpressions)
-      ((AssembleExpression)assignmentExpression).assemble();
-    
+      ((AssembleExpression) assignmentExpression).assemble();
+
     gotoLoop.write();
 
-    if (this.booleanExpression != null && this.booleanExpression instanceof ConditionalExpression)
-    {
+    if (this.booleanExpression != null && this.booleanExpression instanceof ConditionalExpression) {
       Label gotoEnter = LabelList.getCurrent().getNext();
-      ((ConditionalExpression)this.booleanExpression).assemble(gotoEnter, gotoEnd);
+      ((ConditionalExpression) this.booleanExpression).assemble(gotoEnter, gotoEnd);
       gotoEnter.write();
     }
 
     Label parentBreak = CodeInfo.getCurrent().setBreakLabel(gotoEnd);
     Label parentContinue = CodeInfo.getCurrent().setContinueLabel(gotoContinue);
-    
+
     this.blockStatement.assemble();
 
     CodeInfo.getCurrent().setBreakLabel(parentBreak);
@@ -125,7 +114,7 @@ public class ForStatement extends Statement
     gotoContinue.write();
 
     for (Expression loopExpression : loopExpressions)
-      ((AssembleExpression)loopExpression).assemble();
+      ((AssembleExpression) loopExpression).assemble();
 
     ScriptParser.writeLine("Goto " + gotoLoop);
     gotoEnd.write();

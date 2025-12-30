@@ -13,55 +13,49 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class GetDLLVersionInstruction extends MultipleReturnValueAssembleExpression
-{
+public class GetDLLVersionInstruction extends MultipleReturnValueAssembleExpression {
   public static final String name = "GetDLLVersion";
   private final Expression file;
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public GetDLLVersionInstruction(int returns)
-  {
+  public GetDLLVersionInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns != 2)
-      throw new NslReturnValueException(name, 2);
+    if (returns != 2) throw new NslReturnValueException(name, 2);
 
     ArrayList<Expression> paramsList = Expression.matchList();
-    if (paramsList.size() != 1)
-      throw new NslArgumentException(name, 1);
+    if (paramsList.size() != 1) throw new NslArgumentException(name, 1);
 
     this.file = paramsList.get(0);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 
   /**
    * Assembles the source code.
+   *
    * @param vars the variables to assign the values to
    */
   @Override
-  public void assemble(ArrayList<Register> vars) throws IOException
-  {
+  public void assemble(ArrayList<Register> vars) throws IOException {
     Expression varOrFile = AssembleExpression.getRegisterOrExpression(this.file);
     ScriptParser.writeLine(name + " " + varOrFile + " " + vars.get(0) + " " + vars.get(1));
     varOrFile.setInUse(false);

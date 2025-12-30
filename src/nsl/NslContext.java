@@ -5,11 +5,9 @@
 package nsl;
 
 /**
- *
  * @author Stuart
  */
-public enum NslContext
-{
+public enum NslContext {
   Global,
   Section,
   Function,

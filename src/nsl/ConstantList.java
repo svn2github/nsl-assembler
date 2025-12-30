@@ -9,20 +9,17 @@ import java.util.HashMap;
 
 /**
  * Manages a list of NSIS constants.
+ *
  * @author Stuart
  */
-public class ConstantList
-{
+public class ConstantList {
   private final ArrayList<Constant> constantList;
   private final HashMap<String, Constant> constantMap;
 
   private static ConstantList current = new ConstantList();
 
-  /**
-   * Class constructor.
-   */
-  public ConstantList()
-  {
+  /** Class constructor. */
+  public ConstantList() {
     this.constantList = new ArrayList<Constant>();
     this.constantMap = new HashMap<String, Constant>();
 
@@ -71,11 +68,11 @@ public class ConstantList
 
   /**
    * Adds a constant to the list.
+   *
    * @param name the constant name
    * @param realName the real constant name if it differs
    */
-  private void add(String name, String realName)
-  {
+  private void add(String name, String realName) {
     Constant constant = new Constant(name, realName, this.constantList.size());
     this.constantList.add(constant);
     this.constantMap.put(name, constant);
@@ -83,34 +80,33 @@ public class ConstantList
 
   /**
    * Looks up a constant.
+   *
    * @param name the constant name
-   * @return the constant index or -1 if the constant is not found (assume a
-   * register or variable instead)
+   * @return the constant index or -1 if the constant is not found (assume a register or variable
+   *     instead)
    */
-  public int lookup(String name)
-  {
+  public int lookup(String name) {
     Constant constant = this.constantMap.get(name);
-    if (constant != null)
-      return constant.getIndex();
+    if (constant != null) return constant.getIndex();
     return -1;
   }
 
   /**
    * Gets the current constant list.
+   *
    * @return the current constant list
    */
-  public static ConstantList getCurrent()
-  {
+  public static ConstantList getCurrent() {
     return current;
   }
 
   /**
    * Gets a constant by index number.
+   *
    * @param index the constant index
    * @return the constant
    */
-  public Constant get(int index)
-  {
+  public Constant get(int index) {
     return this.constantList.get(index);
   }
 }

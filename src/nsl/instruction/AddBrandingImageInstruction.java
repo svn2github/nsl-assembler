@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class AddBrandingImageInstruction extends AssembleExpression
-{
+public class AddBrandingImageInstruction extends AssembleExpression {
   public static final String name = "AddBrandingImage";
   private final Expression position;
   private final Expression size;
@@ -22,19 +21,17 @@ public class AddBrandingImageInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public AddBrandingImageInstruction(int returns)
-  {
+  public AddBrandingImageInstruction(int returns) {
     if (!ScriptParser.inGlobalContext())
       throw new NslContextException(EnumSet.of(NslContext.Global), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 2 || paramsCount > 3)
-      throw new NslArgumentException(name, 2, 3);
+    if (paramsCount < 2 || paramsCount > 3) throw new NslArgumentException(name, 2, 3);
 
     this.position = paramsList.get(0);
     if (!ExpressionType.isString(this.position))
@@ -44,30 +41,21 @@ public class AddBrandingImageInstruction extends AssembleExpression
     if (!ExpressionType.isString(this.size))
       throw new NslArgumentException(name, 2, ExpressionType.Integer);
 
-    if (paramsCount > 2)
-    {
+    if (paramsCount > 2) {
       this.padding = paramsList.get(2);
       if (!ExpressionType.isString(this.padding))
         throw new NslArgumentException(name, 3, ExpressionType.Integer);
-    }
-    else
-      this.padding = null;
+    } else this.padding = null;
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.position);
     AssembleExpression.assembleIfRequired(this.size);
-    if (this.padding == null)
-    {
+    if (this.padding == null) {
       ScriptParser.writeLine(name + " " + this.position + " " + this.size);
-    }
-    else
-    {
+    } else {
       AssembleExpression.assembleIfRequired(this.padding);
       ScriptParser.writeLine(name + " " + this.position + " " + this.size + " " + this.padding);
     }
@@ -75,11 +63,11 @@ public class AddBrandingImageInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class CreateFontInstruction extends AssembleExpression
-{
+public class CreateFontInstruction extends AssembleExpression {
   public static final String name = "CreateFont";
   private final Expression fontFace;
   private final Expression height;
@@ -25,82 +24,66 @@ public class CreateFontInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public CreateFontInstruction(int returns)
-  {
+  public CreateFontInstruction(int returns) {
     if (PageExInfo.in())
-      throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function, NslContext.Global), name);
-    if (returns != 1)
-      throw new NslReturnValueException(name);
+      throw new NslContextException(
+          EnumSet.of(NslContext.Section, NslContext.Function, NslContext.Global), name);
+    if (returns != 1) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 1 || paramsCount > 6)
-      throw new NslArgumentException(name, 1, 6);
+    if (paramsCount < 1 || paramsCount > 6) throw new NslArgumentException(name, 1, 6);
 
     this.fontFace = paramsList.get(0);
     if (!ExpressionType.isString(this.fontFace))
       throw new NslArgumentException(name, 1, ExpressionType.String);
 
-    if (paramsCount > 1)
-    {
+    if (paramsCount > 1) {
       this.height = paramsList.get(1);
       if (!ExpressionType.isInteger(this.height))
         throw new NslArgumentException(name, 2, ExpressionType.Integer);
 
-      if (paramsCount > 2)
-      {
+      if (paramsCount > 2) {
         this.weight = paramsList.get(2);
         if (!ExpressionType.isInteger(this.weight))
           throw new NslArgumentException(name, 3, ExpressionType.Integer);
 
-        if (paramsCount > 3)
-        {
+        if (paramsCount > 3) {
           this.italic = paramsList.get(3);
           if (!ExpressionType.isBoolean(this.italic))
             throw new NslArgumentException(name, 4, ExpressionType.Boolean);
 
-          if (paramsCount > 4)
-          {
+          if (paramsCount > 4) {
             this.underline = paramsList.get(4);
             if (!ExpressionType.isBoolean(this.underline))
               throw new NslArgumentException(name, 5, ExpressionType.Boolean);
 
-            if (paramsCount > 5)
-            {
+            if (paramsCount > 5) {
               this.strike = paramsList.get(5);
               if (!ExpressionType.isBoolean(this.strike))
                 throw new NslArgumentException(name, 6, ExpressionType.Boolean);
-            }
-            else
-            {
+            } else {
               this.strike = null;
             }
-          }
-          else
-          {
+          } else {
             this.underline = null;
             this.strike = null;
           }
-        }
-        else
-        {
+        } else {
           this.italic = null;
           this.underline = null;
           this.strike = null;
         }
-      }
-      else
-      {
+      } else {
         this.weight = null;
         this.italic = null;
         this.underline = null;
         this.strike = null;
       }
-    }
-    else
-    {
+    } else {
       this.height = null;
       this.weight = null;
       this.italic = null;
@@ -109,52 +92,41 @@ public class CreateFontInstruction extends AssembleExpression
     }
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     AssembleExpression.assembleIfRequired(this.fontFace);
     String write = name + " " + var + " " + this.fontFace;
 
-    if (this.height != null)
-    {
+    if (this.height != null) {
       AssembleExpression.assembleIfRequired(this.height);
       write += " " + this.height;
 
-      if (this.weight != null)
-      {
+      if (this.weight != null) {
         AssembleExpression.assembleIfRequired(this.weight);
         write += " " + this.weight;
 
-        if (this.italic != null)
-        {
+        if (this.italic != null) {
           AssembleExpression.assembleIfRequired(this.italic);
-          if (this.italic.getBooleanValue() == true)
-            write += " /ITALIC";
+          if (this.italic.getBooleanValue() == true) write += " /ITALIC";
 
-          if (this.underline != null)
-          {
+          if (this.underline != null) {
             AssembleExpression.assembleIfRequired(this.underline);
-            if (this.underline.getBooleanValue() == true)
-              write += " /UNDERLINE";
+            if (this.underline.getBooleanValue() == true) write += " /UNDERLINE";
 
-            if (this.strike != null)
-            {
+            if (this.strike != null) {
               AssembleExpression.assembleIfRequired(this.strike);
-              if (this.strike.getBooleanValue() == true)
-                write += " /STRIKE";
+              if (this.strike.getBooleanValue() == true) write += " /STRIKE";
             }
           }
         }

@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class DeleteINIStrInstruction extends AssembleExpression
-{
+public class DeleteINIStrInstruction extends AssembleExpression {
   public static final String name = "DeleteINIStr";
   private final Expression iniFile;
   private final Expression sectionName;
@@ -22,18 +21,16 @@ public class DeleteINIStrInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public DeleteINIStrInstruction(int returns)
-  {
+  public DeleteINIStrInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
-    if (paramsList.size() != 3)
-      throw new NslArgumentException(name, 3);
+    if (paramsList.size() != 3) throw new NslArgumentException(name, 3);
 
     this.iniFile = paramsList.get(0);
 
@@ -42,16 +39,14 @@ public class DeleteINIStrInstruction extends AssembleExpression
     this.valueName = paramsList.get(2);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     Expression varOrIniFile = AssembleExpression.getRegisterOrExpression(this.iniFile);
     Expression varOrSectionName = AssembleExpression.getRegisterOrExpression(this.sectionName);
     Expression varOrValueName = AssembleExpression.getRegisterOrExpression(this.valueName);
-    ScriptParser.writeLine(name + " " + varOrIniFile + " " + varOrSectionName + " " + varOrValueName);
+    ScriptParser.writeLine(
+        name + " " + varOrIniFile + " " + varOrSectionName + " " + varOrValueName);
     varOrIniFile.setInUse(false);
     varOrSectionName.setInUse(false);
     varOrValueName.setInUse(false);
@@ -59,11 +54,11 @@ public class DeleteINIStrInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

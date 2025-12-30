@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class EnumRegValueInstruction extends AssembleExpression
-{
+public class EnumRegValueInstruction extends AssembleExpression {
   public static final String name = "EnumRegValue";
   private final Expression rootKey;
   private final Expression subKey;
@@ -22,19 +21,17 @@ public class EnumRegValueInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public EnumRegValueInstruction(int returns)
-  {
+  public EnumRegValueInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns != 1)
-      throw new NslReturnValueException(name, 1);
+    if (returns != 1) throw new NslReturnValueException(name, 1);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount != 3)
-      throw new NslArgumentException(name, 3);
+    if (paramsCount != 3) throw new NslArgumentException(name, 3);
 
     this.rootKey = paramsList.get(0);
     if (!ExpressionType.isString(this.rootKey))
@@ -45,26 +42,24 @@ public class EnumRegValueInstruction extends AssembleExpression
     this.index = paramsList.get(2);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     AssembleExpression.assembleIfRequired(this.rootKey);
     Expression varOrSubKey = AssembleExpression.getRegisterOrExpression(this.subKey);
     Expression varOrIndex = AssembleExpression.getRegisterOrExpression(this.index);
-    ScriptParser.writeLine(name + " " + var + " " + this.rootKey + " " + varOrSubKey + " " + varOrIndex);
+    ScriptParser.writeLine(
+        name + " " + var + " " + this.rootKey + " " + varOrSubKey + " " + varOrIndex);
     varOrSubKey.setInUse(false);
     varOrIndex.setInUse(false);
   }

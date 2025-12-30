@@ -12,28 +12,22 @@ import nsl.expression.*;
 
 /**
  * The return statement for use in functions.
+ *
  * @author Stuart
  */
-public class ReturnStatement extends Statement
-{
+public class ReturnStatement extends Statement {
   private final ArrayList<Expression> returns;
 
   private boolean last;
 
-  /**
-   * Class constructor.
-   */
-  public ReturnStatement()
-  {
+  /** Class constructor. */
+  public ReturnStatement() {
     if (!FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Function), "return");
 
-    if (ScriptParser.tokenizer.tokenIs('('))
-    {
+    if (ScriptParser.tokenizer.tokenIs('(')) {
       this.returns = Expression.matchList();
-    }
-    else
-    {
+    } else {
       this.returns = new ArrayList<Expression>();
       this.returns.add(Expression.matchComplex());
     }
@@ -46,26 +40,21 @@ public class ReturnStatement extends Statement
 
   /**
    * Sets whether or not this is the last statement in the function.
+   *
    * @param last whether or not this is the last statement
    */
-  public void setLast(boolean last)
-  {
+  public void setLast(boolean last) {
     this.last = last;
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
-    for (int i = this.returns.size() - 1; i >= 0; i--)
-    {
+  public void assemble() throws IOException {
+    for (int i = this.returns.size() - 1; i >= 0; i--) {
       Expression varOrReturn = AssembleExpression.getRegisterOrExpression(this.returns.get(i));
       ScriptParser.writeLine("Push " + varOrReturn);
       varOrReturn.setInUse(false);
     }
-    if (!this.last)
-      ScriptParser.writeLine("Return");
+    if (!this.last) ScriptParser.writeLine("Return");
   }
 }

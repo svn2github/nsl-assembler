@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class InstallDirRegKeyInstruction extends AssembleExpression
-{
+public class InstallDirRegKeyInstruction extends AssembleExpression {
   public static final String name = "InstallDirRegKey";
   private final Expression rootKey;
   private final Expression subKey;
@@ -22,18 +21,16 @@ public class InstallDirRegKeyInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public InstallDirRegKeyInstruction(int returns)
-  {
+  public InstallDirRegKeyInstruction(int returns) {
     if (!ScriptParser.inGlobalContext())
       throw new NslContextException(EnumSet.of(NslContext.Global), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
-    if (paramsList.size() != 3)
-      throw new NslArgumentException(name, 3);
+    if (paramsList.size() != 3) throw new NslArgumentException(name, 3);
 
     this.rootKey = paramsList.get(0);
     if (!ExpressionType.isString(this.rootKey))
@@ -48,12 +45,9 @@ public class InstallDirRegKeyInstruction extends AssembleExpression
       throw new NslArgumentException(name, 3, ExpressionType.String);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.rootKey);
     Expression varOrSubKey = AssembleExpression.getRegisterOrExpression(this.subKey);
     Expression varOrKeyName = AssembleExpression.getRegisterOrExpression(this.keyName);
@@ -64,11 +58,11 @@ public class InstallDirRegKeyInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

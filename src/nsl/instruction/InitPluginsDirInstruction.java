@@ -13,42 +13,36 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class InitPluginsDirInstruction extends AssembleExpression
-{
+public class InitPluginsDirInstruction extends AssembleExpression {
   public static final String name = "InitPluginsDir";
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public InitPluginsDirInstruction(int returns)
-  {
+  public InitPluginsDirInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
-    if (!paramsList.isEmpty())
-      throw new NslArgumentException(name, 0);
+    if (!paramsList.isEmpty()) throw new NslArgumentException(name, 0);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     ScriptParser.writeLine(name);
   }
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

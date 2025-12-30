@@ -10,15 +10,12 @@ import nsl.statement.Statement;
 
 /**
  * Directive to throw an error.
+ *
  * @author Stuart
  */
-public class ErrorDirective extends Statement
-{
-  /**
-   * Class constructor.
-   */
-  public ErrorDirective()
-  {
+public class ErrorDirective extends Statement {
+  /** Class constructor. */
+  public ErrorDirective() {
     int line = ScriptParser.tokenizer.lineno();
     String error = ScriptParser.tokenizer.matchAString();
     if (error == null || (error = error.trim()).isEmpty())
@@ -28,10 +25,9 @@ public class ErrorDirective extends Statement
 
   /**
    * Assembles nothing.
+   *
    * @throws IOException
    */
   @Override
-  public void assemble() throws IOException
-  {
-  }
+  public void assemble() throws IOException {}
 }

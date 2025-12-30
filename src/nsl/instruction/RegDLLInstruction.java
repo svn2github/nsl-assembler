@@ -13,49 +13,38 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class RegDLLInstruction extends AssembleExpression
-{
+public class RegDLLInstruction extends AssembleExpression {
   public static final String name = "RegDLL";
   private final Expression file;
   private final Expression entryPoint;
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public RegDLLInstruction(int returns)
-  {
+  public RegDLLInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 1 || paramsCount > 2)
-      throw new NslArgumentException(name, 1, 2);
+    if (paramsCount < 1 || paramsCount > 2) throw new NslArgumentException(name, 1, 2);
 
     this.file = paramsList.get(0);
 
-    if (paramsCount > 1)
-      this.entryPoint = paramsList.get(1);
-    else
-      this.entryPoint = null;
+    if (paramsCount > 1) this.entryPoint = paramsList.get(1);
+    else this.entryPoint = null;
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     Expression varOrFile = AssembleExpression.getRegisterOrExpression(this.file);
-    if (this.entryPoint == null)
-    {
+    if (this.entryPoint == null) {
       ScriptParser.writeLine(name + " " + varOrFile);
-    }
-    else
-    {
+    } else {
       Expression varOrEntryPoint = AssembleExpression.getRegisterOrExpression(this.entryPoint);
       ScriptParser.writeLine(name + " " + varOrFile + " " + varOrEntryPoint);
       varOrEntryPoint.setInUse(false);
@@ -65,11 +54,11 @@ public class RegDLLInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

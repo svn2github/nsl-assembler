@@ -13,27 +13,24 @@ import nsl.expression.*;
 /**
  * @author Jan
  */
-public class FileWriteWordInstruction extends AssembleExpression
-{
+public class FileWriteWordInstruction extends AssembleExpression {
   public static final String name = "FileWriteWord";
   private final Expression handle;
   private final Expression value;
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public FileWriteWordInstruction(int returns)
-  {
+  public FileWriteWordInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount != 2)
-      throw new NslArgumentException(name, 2);
+    if (paramsCount != 2) throw new NslArgumentException(name, 2);
 
     this.handle = paramsList.get(0);
     if (!this.handle.getType().equals(ExpressionType.Register))
@@ -42,12 +39,9 @@ public class FileWriteWordInstruction extends AssembleExpression
     this.value = paramsList.get(1);
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.handle);
     Expression varOrValue = AssembleExpression.getRegisterOrExpression(this.value);
     ScriptParser.writeLine(name + " " + this.handle + " " + varOrValue);
@@ -56,11 +50,11 @@ public class FileWriteWordInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

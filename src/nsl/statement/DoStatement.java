@@ -10,19 +10,14 @@ import nsl.*;
 import nsl.expression.*;
 
 /**
- *
  * @author Stuart
  */
-public class DoStatement extends Statement
-{
+public class DoStatement extends Statement {
   private final Expression booleanExpression;
   private final BlockStatement blockStatement;
 
-  /**
-   * Class constructor.
-   */
-  public DoStatement()
-  {
+  /** Class constructor. */
+  public DoStatement() {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), "do");
 
@@ -39,19 +34,20 @@ public class DoStatement extends Statement
     ScriptParser.tokenizer.matchOrDie('(');
     this.booleanExpression = Expression.matchComplex();
     if (!this.booleanExpression.getType().equals(ExpressionType.Boolean))
-      throw new NslException("A \"do\" statement requires a Boolean expression for its \"while\"", true);
+      throw new NslException(
+          "A \"do\" statement requires a Boolean expression for its \"while\"", true);
     ScriptParser.tokenizer.matchOrDie(')');
     ScriptParser.tokenizer.matchEolOrDie();
   }
 
   /**
    * Assembles the source code.
+   *
    * @throws IOException
    * @throws NslException
    */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     Label gotoLoop = LabelList.getCurrent().getNext();
     Label gotoEnd = LabelList.getCurrent().getNext();
 
@@ -68,16 +64,11 @@ public class DoStatement extends Statement
     CodeInfo.getCurrent().setBreakLabel(parentBreak);
     CodeInfo.getCurrent().setContinueLabel(parentContinue);
 
-    if (this.booleanExpression.isLiteral() && this.booleanExpression.getBooleanValue() == true)
-    {
-        ScriptParser.writeLine("Goto " + gotoLoop);
-    }
-    else if (this.booleanExpression instanceof ConditionalExpression)
-    {
-      ((ConditionalExpression)this.booleanExpression).assemble(gotoLoop, gotoEnd);
-    }
-    else if (gotoLoop.isNotUsed())
-    {
+    if (this.booleanExpression.isLiteral() && this.booleanExpression.getBooleanValue() == true) {
+      ScriptParser.writeLine("Goto " + gotoLoop);
+    } else if (this.booleanExpression instanceof ConditionalExpression) {
+      ((ConditionalExpression) this.booleanExpression).assemble(gotoLoop, gotoEnd);
+    } else if (gotoLoop.isNotUsed()) {
       // Prevent makensis warning if loop label not used.
       ScriptParser.writeLine("StrCmp \"\" \"\" 0 " + gotoLoop);
     }

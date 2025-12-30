@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class VIAddVersionKeyInstruction extends AssembleExpression
-{
+public class VIAddVersionKeyInstruction extends AssembleExpression {
   public static final String name = "VIAddVersionKey";
   private final Expression keyName;
   private final Expression value;
@@ -22,19 +21,17 @@ public class VIAddVersionKeyInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public VIAddVersionKeyInstruction(int returns)
-  {
+  public VIAddVersionKeyInstruction(int returns) {
     if (!ScriptParser.inGlobalContext())
       throw new NslContextException(EnumSet.of(NslContext.Global), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 2 || paramsCount > 3)
-      throw new NslArgumentException(name, 1);
+    if (paramsCount < 2 || paramsCount > 3) throw new NslArgumentException(name, 1);
 
     this.keyName = paramsList.get(0);
     if (!ExpressionType.isString(this.keyName))
@@ -44,30 +41,23 @@ public class VIAddVersionKeyInstruction extends AssembleExpression
     if (!ExpressionType.isString(this.value))
       throw new NslArgumentException(name, 2, ExpressionType.String);
 
-    if (paramsCount > 1)
-    {
+    if (paramsCount > 1) {
       this.langId = paramsList.get(2);
       if (!ExpressionType.isInteger(this.langId))
         throw new NslArgumentException(name, 3, ExpressionType.Integer);
-    }
-    else
-    {
+    } else {
       this.langId = null;
     }
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.keyName);
     AssembleExpression.assembleIfRequired(this.value);
     String write = name + " " + this.keyName + " " + this.value;
 
-    if (this.langId != null)
-    {
+    if (this.langId != null) {
       AssembleExpression.assembleIfRequired(this.langId);
       write += " " + this.langId;
     }
@@ -77,11 +67,11 @@ public class VIAddVersionKeyInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

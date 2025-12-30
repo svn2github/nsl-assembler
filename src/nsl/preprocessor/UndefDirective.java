@@ -10,15 +10,12 @@ import nsl.statement.Statement;
 
 /**
  * Un-defines a previously defined preprocessor constant.
+ *
  * @author Stuart
  */
-public class UndefDirective extends Statement
-{
-  /**
-   * Class constructor.
-   */
-  public UndefDirective()
-  {
+public class UndefDirective extends Statement {
+  /** Class constructor. */
+  public UndefDirective() {
     int line = ScriptParser.tokenizer.lineno();
     String name = ScriptParser.tokenizer.matchAWord("a constant name");
 
@@ -28,10 +25,9 @@ public class UndefDirective extends Statement
 
   /**
    * Assembles nothing.
+   *
    * @throws IOException
    */
   @Override
-  public void assemble() throws IOException
-  {
-  }
+  public void assemble() throws IOException {}
 }

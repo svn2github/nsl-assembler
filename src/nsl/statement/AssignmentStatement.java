@@ -10,21 +10,20 @@ import nsl.*;
 import nsl.expression.*;
 
 /**
- * An assignment statement where the left operand is a variable and the right
- * operand is an expression.
+ * An assignment statement where the left operand is a variable and the right operand is an
+ * expression.
+ *
  * @author Stuart
  */
-public class AssignmentStatement extends Statement
-{
+public class AssignmentStatement extends Statement {
   private final Expression assignmentExpression;
 
-  /**
-   * Class constructor.
-   */
-  public AssignmentStatement()
-  {
+  /** Class constructor. */
+  public AssignmentStatement() {
     if (PageExInfo.in())
-      throw new NslContextException(EnumSet.of(NslContext.Global, NslContext.Section, NslContext.Function), "assignment statement");
+      throw new NslContextException(
+          EnumSet.of(NslContext.Global, NslContext.Section, NslContext.Function),
+          "assignment statement");
 
     this.assignmentExpression = Expression.matchComplex();
     if (!(this.assignmentExpression instanceof AssignmentExpression))
@@ -35,31 +34,30 @@ public class AssignmentStatement extends Statement
 
   /**
    * Class constructor.
+   *
    * @param the assignment expression
    */
-  public AssignmentStatement(Expression assignmentExpression)
-  {
+  public AssignmentStatement(Expression assignmentExpression) {
     if (PageExInfo.in())
-      throw new NslContextException(EnumSet.of(NslContext.Global, NslContext.Section, NslContext.Function), "assignment statement");
+      throw new NslContextException(
+          EnumSet.of(NslContext.Global, NslContext.Section, NslContext.Function),
+          "assignment statement");
 
     this.assignmentExpression = assignmentExpression;
   }
 
   /**
    * Gets the expression.
+   *
    * @return the expression
    */
-  public Expression getExpression()
-  {
+  public Expression getExpression() {
     return this.assignmentExpression;
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
-    ((AssembleExpression)this.assignmentExpression).assemble();
+  public void assemble() throws IOException {
+    ((AssembleExpression) this.assignmentExpression).assemble();
   }
 }

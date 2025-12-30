@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class LicenseForceSelectionInstruction extends AssembleExpression
-{
+public class LicenseForceSelectionInstruction extends AssembleExpression {
   public static final String name = "LicenseForceSelection";
   private final Expression value;
   private final Expression acceptText;
@@ -22,64 +21,51 @@ public class LicenseForceSelectionInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public LicenseForceSelectionInstruction(int returns)
-  {
+  public LicenseForceSelectionInstruction(int returns) {
     if (!ScriptParser.inGlobalContext() && !PageExInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Global, NslContext.PageEx), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 1 || paramsCount > 3)
-      throw new NslArgumentException(name, 1);
+    if (paramsCount < 1 || paramsCount > 3) throw new NslArgumentException(name, 1);
 
     this.value = paramsList.get(0);
     if (!ExpressionType.isString(this.value))
       throw new NslArgumentException(name, 1, ExpressionType.String);
 
-    if (paramsCount > 1)
-    {
+    if (paramsCount > 1) {
       this.acceptText = paramsList.get(1);
       if (!ExpressionType.isString(this.acceptText))
         throw new NslArgumentException(name, 2, ExpressionType.String);
 
-      if (paramsCount > 2)
-      {
+      if (paramsCount > 2) {
         this.declineText = paramsList.get(2);
         if (!ExpressionType.isString(this.declineText))
           throw new NslArgumentException(name, 3, ExpressionType.String);
-      }
-      else
-      {
+      } else {
         this.declineText = null;
       }
-    }
-    else
-    {
+    } else {
       this.acceptText = null;
       this.declineText = null;
     }
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.value);
     String write = name + " " + this.value;
 
-    if (this.acceptText != null)
-    {
+    if (this.acceptText != null) {
       AssembleExpression.assembleIfRequired(this.acceptText);
       write += " " + this.acceptText;
 
-      if (this.declineText != null)
-      {
+      if (this.declineText != null) {
         AssembleExpression.assembleIfRequired(this.declineText);
         write += " " + this.declineText;
       }
@@ -90,11 +76,11 @@ public class LicenseForceSelectionInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

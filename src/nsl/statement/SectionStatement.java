@@ -12,10 +12,10 @@ import nsl.expression.*;
 
 /**
  * Describes an nsL section. This includes its name and type.
+ *
  * @author Stuart
  */
-public class SectionStatement extends Statement
-{
+public class SectionStatement extends Statement {
   private final boolean uninstall;
   private final SectionInfo current;
   private final String name;
@@ -26,11 +26,8 @@ public class SectionStatement extends Statement
   private final ArrayList<Expression> sectionInList;
   private final BlockStatement blockStatement;
 
-  /**
-   * Class constructor.
-   */
-  public SectionStatement()
-  {
+  /** Class constructor. */
+  public SectionStatement() {
     // We can't have a section within a function or section.
     if (!ScriptParser.inGlobalContext())
       throw new NslContextException(EnumSet.of(NslContext.Global), "section");
@@ -46,41 +43,32 @@ public class SectionStatement extends Statement
     int sectionInListStarts = 4;
 
     // Section description.
-    if (paramsCount > 0)
-    {
+    if (paramsCount > 0) {
       this.description = paramsList.get(0);
       if (!ExpressionType.isString(this.description))
         throw new NslArgumentException(name, 1, ExpressionType.String);
 
       // Read only?
-      if (paramsCount > 1)
-      {
+      if (paramsCount > 1) {
         Expression readOnlyOrSectionIn = paramsList.get(1);
 
-        if (ExpressionType.isBoolean(readOnlyOrSectionIn))
-        {
+        if (ExpressionType.isBoolean(readOnlyOrSectionIn)) {
           this.readOnly = readOnlyOrSectionIn;
 
           // Optional?
-          if (paramsCount > 2)
-          {
+          if (paramsCount > 2) {
             Expression optionalOrSectionIn = paramsList.get(2);
 
-            if (ExpressionType.isBoolean(optionalOrSectionIn))
-            {
+            if (ExpressionType.isBoolean(optionalOrSectionIn)) {
               this.optional = optionalOrSectionIn;
 
               // Bold?
-              if (paramsCount > 3)
-              {
+              if (paramsCount > 3) {
                 Expression boldOrSectionIn = paramsList.get(3);
 
-                if (ExpressionType.isBoolean(boldOrSectionIn))
-                {
+                if (ExpressionType.isBoolean(boldOrSectionIn)) {
                   this.bold = boldOrSectionIn;
-                }
-                else
-                {
+                } else {
                   if (!ExpressionType.isInteger(boldOrSectionIn))
                     throw new NslArgumentException(name, 4, ExpressionType.Integer);
 
@@ -89,14 +77,10 @@ public class SectionStatement extends Statement
 
                   this.bold = null;
                 }
-              }
-              else
-              {
+              } else {
                 this.bold = null;
               }
-            }
-            else
-            {
+            } else {
               if (!ExpressionType.isInteger(optionalOrSectionIn))
                 throw new NslArgumentException(name, 3, ExpressionType.Integer);
 
@@ -106,15 +90,11 @@ public class SectionStatement extends Statement
               this.optional = null;
               this.bold = null;
             }
-          }
-          else
-          {
+          } else {
             this.optional = null;
             this.bold = null;
           }
-        }
-        else
-        {
+        } else {
           if (!ExpressionType.isInteger(readOnlyOrSectionIn))
             throw new NslArgumentException(name, 2, ExpressionType.Integer);
 
@@ -126,8 +106,7 @@ public class SectionStatement extends Statement
           this.bold = null;
         }
 
-        for (int i = sectionInListStarts; i < paramsCount; i++)
-        {
+        for (int i = sectionInListStarts; i < paramsCount; i++) {
           Expression sectionIn = paramsList.get(i);
 
           if (!ExpressionType.isInteger(sectionIn))
@@ -135,16 +114,12 @@ public class SectionStatement extends Statement
 
           this.sectionInList.add(sectionIn);
         }
-      }
-      else
-      {
+      } else {
         this.readOnly = null;
         this.optional = null;
         this.bold = null;
       }
-    }
-    else
-    {
+    } else {
       this.description = null;
       this.readOnly = null;
       this.optional = null;
@@ -161,42 +136,39 @@ public class SectionStatement extends Statement
     this.uninstall = Scope.inUninstaller();
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     String prefix = "";
 
-    if (this.uninstall)
-      prefix += "un.";
+    if (this.uninstall) prefix += "un.";
 
-    if (this.readOnly != null)
-    {
+    if (this.readOnly != null) {
       AssembleExpression.assembleIfRequired(this.readOnly);
     }
 
-    if (this.optional != null)
-    {
+    if (this.optional != null) {
       AssembleExpression.assembleIfRequired(this.optional);
     }
 
-    if (this.bold != null)
-    {
+    if (this.bold != null) {
       AssembleExpression.assembleIfRequired(this.bold);
-      if (this.bold.getBooleanValue() == true)
-        prefix += "!";
+      if (this.bold.getBooleanValue() == true) prefix += "!";
     }
 
-    if (this.description == null)
-      ScriptParser.writeLine("Section \"" + prefix + "\" " + this.name);
+    if (this.description == null) ScriptParser.writeLine("Section \"" + prefix + "\" " + this.name);
     else
-      ScriptParser.writeLine("Section " + (this.optional != null && this.optional.getBooleanValue() == true ? "/o " : "") + "\"" + prefix + this.description.toString(true) + "\" " + this.name);
+      ScriptParser.writeLine(
+          "Section "
+              + (this.optional != null && this.optional.getBooleanValue() == true ? "/o " : "")
+              + "\""
+              + prefix
+              + this.description.toString(true)
+              + "\" "
+              + this.name);
     SectionInfo.setCurrent(this.current);
 
-    if (this.readOnly != null && this.readOnly.getBooleanValue() == true)
-    {
+    if (this.readOnly != null && this.readOnly.getBooleanValue() == true) {
       ScriptParser.writeLine("SectionIn RO");
     }
 
@@ -206,5 +178,4 @@ public class SectionStatement extends Statement
     LabelList.getCurrent().reset();
     ScriptParser.writeLine("SectionEnd");
   }
-
 }

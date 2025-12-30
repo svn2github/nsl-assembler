@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Jan
  */
-public class WriteRegNoneInstruction extends AssembleExpression
-{
+public class WriteRegNoneInstruction extends AssembleExpression {
   public static final String name = "WriteRegNone";
   private final Expression rootKey;
   private final Expression subKey;
@@ -23,14 +22,13 @@ public class WriteRegNoneInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public WriteRegNoneInstruction(int returns)
-  {
+  public WriteRegNoneInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 0)
-      throw new NslReturnValueException(name);
+    if (returns > 0) throw new NslReturnValueException(name);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     if (paramsList.size() != 3 && paramsList.size() != 4)
@@ -45,38 +43,33 @@ public class WriteRegNoneInstruction extends AssembleExpression
     this.value = paramsList.size() == 4 ? paramsList.get(3) : null;
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.rootKey);
     Expression varOrSubKey = AssembleExpression.getRegisterOrExpression(this.subKey);
     Expression varOrValueName = AssembleExpression.getRegisterOrExpression(this.valueName);
-    
-    if (this.value != null)
-    {
+
+    if (this.value != null) {
       Expression varOrValue = AssembleExpression.getRegisterOrExpression(this.value);
-      ScriptParser.writeLine(name + " " + this.rootKey + " " + varOrSubKey + " " + varOrValueName + " " + varOrValue);
+      ScriptParser.writeLine(
+          name + " " + this.rootKey + " " + varOrSubKey + " " + varOrValueName + " " + varOrValue);
       varOrValue.setInUse(false);
-    }
-    else
-    {
+    } else {
       ScriptParser.writeLine(name + " " + this.rootKey + " " + varOrSubKey + " " + varOrValueName);
     }
-    
+
     varOrSubKey.setInUse(false);
     varOrValueName.setInUse(false);
   }
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     throw new UnsupportedOperationException("Not supported.");
   }
 }

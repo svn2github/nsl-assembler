@@ -13,28 +13,22 @@ import nsl.statement.StatementList;
 
 /**
  * Allows the contents of another file to be included.
+ *
  * @author Stuart
  */
-public class IncludeDirective extends Statement
-{
+public class IncludeDirective extends Statement {
   private final StatementList statementList;
 
-  /**
-   * Class constructor.
-   */
-  public IncludeDirective()
-  {
+  /** Class constructor. */
+  public IncludeDirective() {
     if (!ScriptParser.tokenizer.tokenIsString())
       throw new NslExpectedException("a file path to include");
 
     String path = ScriptParser.tokenizer.sval;
     Reader reader;
-    try
-    {
+    try {
       reader = new FileReader(path);
-    }
-    catch (IOException ex)
-    {
+    } catch (IOException ex) {
       throw new NslException(ex.getMessage(), true);
     }
 
@@ -47,8 +41,7 @@ public class IncludeDirective extends Statement
   }
 
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     this.statementList.assemble();
   }
 }

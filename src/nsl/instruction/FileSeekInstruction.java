@@ -13,8 +13,7 @@ import nsl.expression.*;
 /**
  * @author Stuart
  */
-public class FileSeekInstruction extends AssembleExpression
-{
+public class FileSeekInstruction extends AssembleExpression {
   public static final String name = "FileSeek";
   private final Expression handle;
   private final Expression offset;
@@ -22,19 +21,17 @@ public class FileSeekInstruction extends AssembleExpression
 
   /**
    * Class constructor.
+   *
    * @param returns the number of values to return
    */
-  public FileSeekInstruction(int returns)
-  {
+  public FileSeekInstruction(int returns) {
     if (!SectionInfo.in() && !FunctionInfo.in())
       throw new NslContextException(EnumSet.of(NslContext.Section, NslContext.Function), name);
-    if (returns > 1)
-      throw new NslReturnValueException(name, 0, 1);
+    if (returns > 1) throw new NslReturnValueException(name, 0, 1);
 
     ArrayList<Expression> paramsList = Expression.matchList();
     int paramsCount = paramsList.size();
-    if (paramsCount < 2 || paramsCount > 3)
-      throw new NslArgumentException(name, 2, 3);
+    if (paramsCount < 2 || paramsCount > 3) throw new NslArgumentException(name, 2, 3);
 
     this.handle = paramsList.get(0);
     if (!this.handle.getType().equals(ExpressionType.Register))
@@ -42,34 +39,24 @@ public class FileSeekInstruction extends AssembleExpression
 
     this.offset = paramsList.get(1);
 
-    if (paramsCount > 2)
-    {
+    if (paramsCount > 2) {
       this.mode = paramsList.get(2);
       if (!ExpressionType.isString(this.mode))
         throw new NslArgumentException(name, 3, ExpressionType.String);
-    }
-    else
-    {
-      if (returns == 1)
-        throw new NslReturnValueException(name, 0);
+    } else {
+      if (returns == 1) throw new NslReturnValueException(name, 0);
       this.mode = null;
     }
   }
 
-  /**
-   * Assembles the source code.
-   */
+  /** Assembles the source code. */
   @Override
-  public void assemble() throws IOException
-  {
+  public void assemble() throws IOException {
     AssembleExpression.assembleIfRequired(this.handle);
     Expression varOrOffset = AssembleExpression.getRegisterOrExpression(this.offset);
-    if (this.mode == null)
-    {
+    if (this.mode == null) {
       ScriptParser.writeLine(name + " " + this.handle + " " + varOrOffset);
-    }
-    else
-    {
+    } else {
       AssembleExpression.assembleIfRequired(this.mode);
       ScriptParser.writeLine(name + " " + this.handle + " " + varOrOffset + " " + this.mode);
     }
@@ -78,19 +65,16 @@ public class FileSeekInstruction extends AssembleExpression
 
   /**
    * Assembles the source code.
+   *
    * @param var the variable to assign the value to
    */
   @Override
-  public void assemble(Register var) throws IOException
-  {
+  public void assemble(Register var) throws IOException {
     AssembleExpression.assembleIfRequired(this.handle);
     Expression varOrOffset = AssembleExpression.getRegisterOrExpression(this.offset);
-    if (this.mode == null)
-    {
+    if (this.mode == null) {
       ScriptParser.writeLine(name + " " + this.handle + " " + varOrOffset + var);
-    }
-    else
-    {
+    } else {
       AssembleExpression.assembleIfRequired(this.mode);
       ScriptParser.writeLine(name + " " + this.handle + " " + varOrOffset + " " + this.mode + var);
     }
